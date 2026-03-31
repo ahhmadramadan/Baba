@@ -1,0 +1,298 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Baba</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(255, 122, 89, 0.18), transparent 25%),
+        radial-gradient(circle at top right, rgba(108, 99, 255, 0.16), transparent 22%),
+        linear-gradient(135deg, #fff7f3, #f4f5ff);
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff7a59, #6c63ff);
+      color: white;
+      text-align: center;
+      padding: 4rem 1rem 3.2rem;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 10px 30px rgba(108, 99, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    header::before {
+      width: 220px;
+      height: 220px;
+      top: -70px;
+      left: -50px;
+    }
+
+    header::after {
+      width: 180px;
+      height: 180px;
+      bottom: -60px;
+      right: -40px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      letter-spacing: -0.03em;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 0.9rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+      margin: 1rem auto 0;
+      width: fit-content;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      transition: 0.25s ease;
+    }
+
+    nav a:hover {
+      background: linear-gradient(135deg, #ff7a59, #6c63ff);
+      color: white;
+    }
+
+    section {
+      padding: 2.8rem 1.5rem;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      padding: 2rem;
+      border-radius: 22px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 1.2rem;
+      font-size: 1.7rem;
+      color: #2f2b3a;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 60%;
+      height: 4px;
+      margin-top: 0.4rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff7a59, #6c63ff);
+    }
+
+    #about .card {
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+
+    .message p,
+    #about p {
+      margin: 0 0 1rem;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .photos img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 18px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .photos img:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .message {
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,245,255,0.9));
+    }
+
+    .message p {
+      margin-bottom: 1rem;
+      padding: 0.9rem 1rem;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 14px;
+      border-left: 4px solid #6c63ff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 1rem 3rem;
+      margin-top: 0.5rem;
+    }
+
+    footer p {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.84);
+      padding: 1rem 1.4rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+      font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 3rem 1rem 2.5rem;
+      }
+
+      nav {
+        width: calc(100% - 1.5rem);
+        border-radius: 18px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      section {
+        padding: 2rem 1rem;
+      }
+
+      .card {
+        padding: 1.35rem;
+        border-radius: 18px;
+      }
+
+      .photos img {
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Happy Birthday Bayye 🎉</h1>
+  <!-- <p>Made with love</p> -->
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#photos">Photos</a>
+  <a href="#messages">Messages</a>
+</nav>
+
+<section id="about">
+  <div class="card">
+    <h2>Bayye habibi</h2>
+    <p>
+      عيد ميلاد سعيد يا بيّي ❤️
+    </p>
+
+    <p>
+      بس بدي قلك قديش أنا بحبّك، وقديش إنت كل شي بحياتي.
+      إنت السند والضهر، ووجودك حدّنا هو الأمان.
+    </p>
+
+    <p>
+      الله يطوّل بعمرك ويخلّيك إلنا، وتضلّ فوق راسنا دايمًا،
+      وما يحرمنا منك ولا من ضحكتك.
+    </p>
+
+    <p>
+      يا رب يعطيك الصحّة وراحة البال،
+      متل ما عطيتنا حب واهتمام.
+    </p>
+
+    <p>
+      بحبّك كتير يا بيّي، وكل سنة وإنت بخير 🤍
+    </p>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="card">
+    <h2>Photos</h2>
+    <div class="photos">
+      <img src="1.jpeg" alt="Photo 1" />
+      <img src="2.jpeg" alt="Photo 2" />
+      <img src="3.jpeg" alt="Photo 3" />
+      <img src="4.jpeg" alt="Photo 4" />
+      <img src="5.jpeg" alt="Photo 5" />
+      <img src="6.jpeg" alt="Photo 6" />
+      <img src="7.jpeg" alt="Photo 7" />
+      <img src="8.jpeg" alt="Photo 8" />
+      <img src="33.jpeg" alt="Photo 33" />
+    </div>
+  </div>
+</section>
+
+<section id="messages">
+  <div class="card message">
+    <h2>Message from your kids</h2>
+    <p>عيد ميلاد سعيد يا بيّي! شكراً على كل شي بتعملو كرمالنا.</p>
+    <p>منحبّك أكتر ما في كلام يوصف.</p>
+    <p>إن شاء الله أيامك كلها فرح وصحّة وراحة بال، ويطوّل بعمرك وتضلّ حدّنا دايمًا.</p>
+    <p>كل عام وأنت السند الذي لا يميل، والقلب الذي يفيض بالحب. كل عام وانت بخير يا أبي الغالي.</p>
+  </div>
+</section>
+
+<footer>
+  <p>إلى أغلى أب في العالم، كل عام وأنت بخير 💙</p>
+</footer>
+
+</body>
+</html>
